@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leituras de Design Humano</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07060f;
+    --surface: #100e1c;
+    --card: #161422;
+    --border: #231f38;
+    --gold: #c9a55a;
+    --gold-light: #e8c97a;
+    --gold-dim: rgba(201,165,90,0.1);
+    --violet: #9575cd;
+    --violet-dim: rgba(149,117,205,0.1);
+    --rose: #c97b8a;
+    --rose-dim: rgba(201,123,138,0.1);
+    --teal: #5dbdb0;
+    --teal-dim: rgba(93,189,176,0.1);
+    --text: #ede8f8;
+    --muted: #7a6f99;
+    --wpp: #25d366;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(149,117,205,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 90% 80%, rgba(201,165,90,0.05) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+  .page { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 60px 24px 80px; }
+
+  /* HERO */
+  .hero { text-align: center; margin-bottom: 56px; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,165,90,0.3);
+    color: var(--gold);
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 30px; margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 7vw, 3.8rem);
+    font-weight: 400; line-height: 1.05; margin-bottom: 20px;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p { color: var(--muted); font-size: 15px; line-height: 1.8; max-width: 480px; margin: 0 auto 32px; }
+  .hero p strong { color: var(--text); }
+
+  /* BODYGRAPH SECTION */
+  .bg-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 28px;
+    margin-bottom: 48px;
+    text-align: center;
+  }
+  .bg-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400;
+    margin-bottom: 10px;
+  }
+  .bg-section h2 em { color: var(--gold); font-style: italic; }
+  .bg-section .bg-desc {
+    color: var(--muted); font-size: 14px; line-height: 1.75;
+    max-width: 480px; margin: 0 auto 28px;
+  }
+
+  /* SVG BODYGRAPH */
+  .bodygraph-wrap { display: flex; justify-content: center; margin-bottom: 28px; }
+  .bodygraph-wrap svg { max-width: 280px; width: 100%; }
+
+  .centers-legend {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; margin-top: 20px;
+  }
+  .cl-item {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12px; color: var(--muted);
+  }
+  .cl-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  .what-reveals {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-top: 24px; text-align: left;
+  }
+  @media (max-width: 480px) { .what-reveals { grid-template-columns: 1fr; } }
+  .wr-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .wr-icon { font-size: 18px; margin-bottom: 6px; }
+  .wr-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+  .wr-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 400;
+    color: var(--muted); letter-spacing: 0.25em; text-transform: uppercase;
+    text-align: center; margin-bottom: 24px;
+  }
+
+  /* CARDS */
+  .cards { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; }
+  .map-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .map-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+  .card-header { padding: 22px 24px 0; display: flex; align-items: flex-start; gap: 14px; }
+  .card-icon {
+    width: 44px; height: 44px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .icon-full { background: rgba(201,165,90,0.12); }
+  .icon-amor { background: rgba(201,123,138,0.12); }
+  .icon-comp { background: rgba(149,117,205,0.12); }
+  .icon-prof { background: rgba(93,189,176,0.12); }
+
+  .card-tag { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.1; }
+  .cn-full { color: var(--gold); }
+  .cn-amor { color: var(--rose); }
+  .cn-comp { color: var(--violet); }
+  .cn-prof { color: var(--teal); }
+
+  .card-body { padding: 14px 24px 22px; }
+  .card-desc { color: var(--muted); font-size: 14px; line-height: 1.75; margin-bottom: 14px; }
+
+  .card-includes { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+  .inc {
+    font-size: 11px; padding: 3px 11px; border-radius: 20px;
+    border: 1px solid var(--border); color: var(--muted); background: var(--surface);
+  }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 16px; border-top: 1px solid var(--border);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .price-label { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .price-value { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 600; }
+  .pv-full { color: var(--gold); }
+  .pv-amor { color: var(--rose); }
+  .pv-comp { color: var(--violet); }
+  .pv-prof { color: var(--teal); }
+  .price-parcel { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .btn-wpp {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--wpp); color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 11px 18px; border-radius: 10px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-wpp:hover { opacity: 0.88; transform: scale(1.02); }
+  .btn-wpp svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+  /* HOW IT WORKS */
+  .how {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 26px; margin-bottom: 48px;
+  }
+  .how h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600; color: var(--gold);
+    margin-bottom: 20px; text-align: center;
+  }
+  .steps { display: flex; flex-direction: column; gap: 14px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--gold-dim); border: 1px solid rgba(201,165,90,0.3);
+    color: var(--gold); font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-text { font-size: 14px; color: var(--muted); line-height: 1.65; padding-top: 4px; }
+  .step-text strong { color: var(--text); }
+
+  /* PARCEL */
+  .parcel-info {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 48px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .parcel-icon { font-size: 20px; flex-shrink: 0; }
+  .parcel-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .parcel-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .parcel-desc strong { color: var(--gold); }
+
+  /* CTA */
+  .cta-block {
+    text-align: center; background: var(--gold-dim);
+    border: 1px solid rgba(201,165,90,0.2);
+    border-radius: 20px; padding: 40px 28px;
+  }
+  .cta-block h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 400; line-height: 1.2; margin-bottom: 12px;
+  }
+  .cta-block h2 em { color: var(--gold); font-style: italic; }
+  .cta-block p { color: var(--muted); font-size: 14px; margin-bottom: 28px; line-height: 1.7; }
+  .btn-wpp-lg {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--wpp); color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500;
+    padding: 15px 30px; border-radius: 12px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-wpp-lg:hover { opacity: 0.88; transform: scale(1.02); }
+  .btn-wpp-lg svg { width: 22px; height: 22px; }
+
+  footer { text-align: center; margin-top: 48px; color: var(--border); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">✦ Design Humano ✦</div>
+    <h1>E se você tivesse um manual<br><em>feito só pra você?</em></h1>
+    <p>Imagine ter um guia que explica exatamente <strong>como você funciona</strong> — como toma decisões, como seu corpo pede cuidado, o que te move no amor e qual é o seu propósito aqui. Esse guia existe. Se chama Design Humano.</p>
+  </div>
+
+  <!-- O QUE É O MAPA -->
+  <div class="bg-section">
+    <h2>O que é o <em>bodygraph?</em></h2>
+    <p class="bg-desc">É o seu mapa pessoal de Design Humano. Calculado com sua data, hora e local de nascimento — único, como uma impressão digital. Cada parte dele revela algo diferente sobre quem você é.</p>
+
+    <div class="bodygraph-wrap">
+      <svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Connecting lines (channels) -->
+        <g stroke="#2e2840" stroke-width="6" fill="none" opacity="0.7">
+          <!-- Head to Ajna -->
+          <line x1="150" y1="42" x2="150" y2="88"/>
+          <!-- Ajna to Throat -->
+          <line x1="150" y1="118" x2="150" y2="158"/>
+          <!-- Throat to G -->
+          <line x1="150" y1="184" x2="150" y2="218"/>
+          <!-- G to Sacral -->
+          <line x1="150" y1="248" x2="150" y2="282"/>
+          <!-- Sacral to Root -->
+          <line x1="150" y1="308" x2="150" y2="340"/>
+          <!-- Throat to Will -->
+          <line x1="143" y1="170" x2="100" y2="218"/>
+          <!-- Throat to SP -->
+          <line x1="157" y1="170" x2="200" y2="218"/>
+          <!-- G to Will -->
+          <line x1="135" y1="233" x2="100" y2="233"/>
+          <!-- G to SP -->
+          <line x1="165" y1="233" x2="200" y2="233"/>
+          <!-- Will to Solar Plexus -->
+          <line x1="100" y1="233" x2="100" y2="260"/>
+          <!-- SP center to Sacral -->
+          <line x1="200" y1="248" x2="165" y2="295"/>
+          <!-- Will to Root -->
+          <line x1="100" y1="260" x2="130" y2="340"/>
+        </g>
+
+        <!-- CENTERS (shapes) -->
+
+        <!-- Head (crown) - triangle -->
+        <polygon points="150,14 178,56 122,56" fill="#1a1630" stroke="#9575cd" stroke-width="1.5" filter="url(#glow)"/>
+        <text x="150" y="40" text-anchor="middle" fill="#9575cd" font-size="8" font-family="DM Sans">CABEÇA</text>
+
+        <!-- Ajna - triangle -->
+        <polygon points="150,68 178,110 122,110" fill="#1a1630" stroke="#c9a55a" stroke-width="1.5" filter="url(#glow)"/>
+        <text x="150" y="94" text-anchor="middle" fill="#c9a55a" font-size="8" font-family="DM Sans">MENTE</text>
+
+        <!-- Throat - square -->
+        <rect x="122" y="158" width="56" height="44" rx="4" fill="#221d38" stroke="#5dbdb0" stroke-width="2" filter="url(#glow)"/>
+        <text x="150" y="185" text-anchor="middle" fill="#5dbdb0" font-size="8" font-family="DM Sans">GARGANTA</text>
+
+        <!-- G Center - diamond -->
+        <polygon points="150,210 175,233 150,256 125,233" fill="#221d38" stroke="#c9a55a" stroke-width="2" filter="url(#glow)"/>
+        <text x="150" y="237" text-anchor="middle" fill="#c9a55a" font-size="7" font-family="DM Sans">G</text>
+
+        <!-- Will/Heart - triangle small -->
+        <polygon points="100,215 122,255 78,255" fill="#1a1630" stroke="#c97b8a" stroke-width="1.5"/>
+        <text x="100" y="240" text-anchor="middle" fill="#c97b8a" font-size="7" font-family="DM Sans">CORAÇÃO</text>
+
+        <!-- Solar Plexus - triangle -->
+        <polygon points="200,215 222,255 178,255" fill="#1a1630" stroke="#9575cd" stroke-width="1.5"/>
+        <text x="200" y="240" text-anchor="middle" fill="#9575cd" font-size="7" font-family="DM Sans">EMOÇÕES</text>
+
+        <!-- Sacral - square (defined/filled) -->
+        <rect x="122" y="282" width="56" height="44" rx="4" fill="#2a1f45" stroke="#9575cd" stroke-width="2.5" filter="url(#glow)"/>
+        <text x="150" y="309" text-anchor="middle" fill="#9575cd" font-size="8" font-family="DM Sans">SACRAL</text>
+
+        <!-- Root - square -->
+        <rect x="122" y="336" width="56" height="36" rx="4" fill="#1a1630" stroke="#5dbdb0" stroke-width="1.5"/>
+        <text x="150" y="358" text-anchor="middle" fill="#5dbdb0" font-size="8" font-family="DM Sans">RAIZ</text>
+
+        <!-- Spleen - triangle left -->
+        <polygon points="56,270 84,310 28,310" fill="#1a1630" stroke="#c9a55a" stroke-width="1.5"/>
+        <text x="56" y="297" text-anchor="middle" fill="#c9a55a" font-size="7" font-family="DM Sans">BAÇO</text>
+
+        <!-- lines from G to spleen and will -->
+        <line x1="125" y1="233" x2="84" y2="280" stroke="#2e2840" stroke-width="6" opacity="0.7"/>
+        <line x1="78" y1="255" x2="56" y2="270" stroke="#2e2840" stroke-width="6" opacity="0.7"/>
+
+        <!-- Gate numbers (decorative) -->
+        <g fill="#2e2840" font-size="7" font-family="DM Mono">
+          <text x="154" y="66">64</text>
+          <text x="154" y="130">11</text>
+          <text x="160" y="155">56</text>
+          <text x="158" y="207">13</text>
+          <text x="134" y="265">25</text>
+          <text x="130" y="282">46</text>
+        </g>
+      </svg>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">Cada centro (as formas geométricas) representa uma área da sua vida. As linhas que os conectam mostram onde você tem energia constante — e onde você é influenciado pelo mundo ao redor.</p>
+
+    <div class="what-reveals">
+      <div class="wr-item">
+        <div class="wr-icon">🧠</div>
+        <div class="wr-title">Como você pensa e decide</div>
+        <div class="wr-desc">Cada pessoa tem um jeito único de chegar à melhor decisão. O mapa mostra o seu.</div>
+      </div>
+      <div class="wr-item">
+        <div class="wr-icon">💛</div>
+        <div class="wr-title">Como você ama</div>
+        <div class="wr-desc">Onde você tende a se perder nos relacionamentos e o que realmente te nutre.</div>
+      </div>
+      <div class="wr-item">
+        <div class="wr-icon">🌿</div>
+        <div class="wr-title">Como seu corpo funciona</div>
+        <div class="wr-desc">Qual ritmo de vida, alimentação e descanso fazem sentido pro seu design.</div>
+      </div>
+      <div class="wr-item">
+        <div class="wr-icon">✦</div>
+        <div class="wr-title">Qual é o seu propósito</div>
+        <div class="wr-desc">A missão que você carrega e os padrões que repete sem perceber.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMO FUNCIONA -->
+  <div class="how">
+    <h3>Como funciona a leitura</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Você escolhe a leitura</strong> que faz mais sentido pra você agora e entra em contato pelo WhatsApp.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Realiza o pagamento</strong> — PIX ou cartão em até 12x — e envia sua data, horário e local de nascimento.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Recebe seu PDF personalizado</strong> pelo WhatsApp em até 5 dias úteis — um documento completo sobre o seu mapa, pra consultar quando quiser.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEITURAS -->
+  <div class="section-title">escolha sua leitura</div>
+  <div class="cards">
+
+    <!-- MAPA COMPLETO -->
+    <div class="map-card">
+      <div class="card-header">
+        <div class="card-icon icon-full">✦</div>
+        <div>
+          <div class="card-tag">mais completo</div>
+          <div class="card-name cn-full">Mapa Completo</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">A leitura mais profunda. Cobre todas as áreas da sua vida — como você toma decisões, como seu corpo pede cuidado, o que te move no amor, qual é sua missão de vida, seus talentos naturais e os padrões que te travam. Tudo num único documento detalhado.</p>
+        <div class="card-includes">
+          <span class="inc">Como você decide melhor</span>
+          <span class="inc">Seu papel no mundo</span>
+          <span class="inc">Corpo e alimentação</span>
+          <span class="inc">Amor e relacionamentos</span>
+          <span class="inc">Carreira e dinheiro</span>
+          <span class="inc">Propósito e missão de vida</span>
+          <span class="inc">Padrões kármicos</span>
+          <span class="inc">PDF personalizado</span>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="price-label">investimento</div>
+            <div class="price-value pv-full">R$347</div>
+            <div class="price-parcel">ou 12x de R$32,60 sem juros</div>
+          </div>
+          <a class="btn-wpp" href="https://wa.me/5511999001263?text=Oi!%20Tenho%20interesse%20no%20Mapa%20Completo%20de%20Design%20Humano%20%E2%9C%A6" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Quero esse
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAPA AMOROSO -->
+    <div class="map-card">
+      <div class="card-header">
+        <div class="card-icon icon-amor">♡</div>
+        <div>
+          <div class="card-tag">amor e relacionamentos</div>
+          <div class="card-name cn-amor">Mapa Amoroso</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Pra quem quer entender como foi feito pra amar. Revela onde você tende a se perder em relacionamentos, o que busca inconscientemente em parceiros, como suas emoções funcionam e quais são seus padrões afetivos mais profundos.</p>
+        <div class="card-includes">
+          <span class="inc">Como você ama e se conecta</span>
+          <span class="inc">Onde você se perde no outro</span>
+          <span class="inc">Seus padrões afetivos</span>
+          <span class="inc">O que te nutre de verdade</span>
+          <span class="inc">Tendências em relacionamentos</span>
+          <span class="inc">PDF personalizado</span>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="price-label">investimento</div>
+            <div class="price-value pv-amor">R$247</div>
+            <div class="price-parcel">ou 12x de R$23,21 sem juros</div>
+          </div>
+          <a class="btn-wpp" href="https://wa.me/5511999001263?text=Oi!%20Tenho%20interesse%20no%20Mapa%20Amoroso%20de%20Design%20Humano%20%E2%99%A1" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Quero esse
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPOSIÇÃO -->
+    <div class="map-card">
+      <div class="card-header">
+        <div class="card-icon icon-comp">⬡</div>
+        <div>
+          <div class="card-tag">dois mapas juntos</div>
+          <div class="card-name cn-comp">Composição de Mapas</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">A análise de duas pessoas juntas — casal, mãe e filho, amigas, sócias. Mostra onde há atração natural, onde há tensão, como um influencia o outro e como se comunicar melhor dentro dessa relação.</p>
+        <div class="card-includes">
+          <span class="inc">Dinâmica entre as duas pessoas</span>
+          <span class="inc">Onde há atração e tensão</span>
+          <span class="inc">Como um influencia o outro</span>
+          <span class="inc">Como se comunicar melhor</span>
+          <span class="inc">Compatibilidade geral</span>
+          <span class="inc">PDF personalizado</span>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="price-label">investimento</div>
+            <div class="price-value pv-comp">R$497</div>
+            <div class="price-parcel">ou 12x de R$46,68 sem juros</div>
+          </div>
+          <a class="btn-wpp" href="https://wa.me/5511999001263?text=Oi!%20Tenho%20interesse%20na%20Composi%C3%A7%C3%A3o%20de%20Mapas%20de%20Design%20Humano%20%E2%AC%A1" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Quero esse
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAPA PROFISSIONAL -->
+    <div class="map-card">
+      <div class="card-header">
+        <div class="card-icon icon-prof">◈</div>
+        <div>
+          <div class="card-tag">carreira e propósito</div>
+          <div class="card-name cn-prof">Mapa Profissional</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Pra quem quer entender como foi feito pra trabalhar e gerar dinheiro. Mostra seus talentos naturais, como você atrai oportunidades, o que te esgota no trabalho e qual caminho faz mais sentido pro seu jeito de ser.</p>
+        <div class="card-includes">
+          <span class="inc">Como você trabalha melhor</span>
+          <span class="inc">Seus talentos naturais</span>
+          <span class="inc">O que te esgota</span>
+          <span class="inc">Como você atrai oportunidades</span>
+          <span class="inc">Direcionamento de carreira</span>
+          <span class="inc">PDF personalizado</span>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="price-label">investimento</div>
+            <div class="price-value pv-prof">R$247</div>
+            <div class="price-parcel">ou 12x de R$23,21 sem juros</div>
+          </div>
+          <a class="btn-wpp" href="https://wa.me/5511999001263?text=Oi!%20Tenho%20interesse%20no%20Mapa%20Profissional%20de%20Design%20Humano%20%E2%97%88" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Quero esse
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PARCELAMENTO -->
+  <div class="parcel-info">
+    <div class="parcel-icon">💳</div>
+    <div>
+      <div class="parcel-title">Parcelamento em até 12x sem juros</div>
+      <div class="parcel-desc">Todas as leituras podem ser parceladas em até <strong>12x no cartão de crédito</strong>, sem acréscimo. Após a confirmação do pagamento, você envia sua data, horário e local de nascimento e recebe seu PDF em até 5 dias úteis.</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <h2>Pronto pra conhecer<br><em>o seu mapa?</em></h2>
+    <p>Qualquer dúvida sobre qual leitura faz mais sentido pra você, é só chamar. Respondo por aqui.</p>
+    <a class="btn-wpp-lg" href="https://wa.me/5511999001263?text=Oi!%20Quero%20saber%20mais%20sobre%20as%20leituras%20de%20Design%20Humano%20%E2%9C%A6" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+
+  <footer><p>Design Humano · leituras em PDF · entrega em até 5 dias úteis</p></footer>
+
+</div>
+</body>
+</html>
